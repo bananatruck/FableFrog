@@ -1,0 +1,8 @@
+openai>=1.0.0
+gradio>=4.0.0
+elevenlabs>=1.0.0
+pydub>=0.25.1
+
+# pydub imports the stdlib `audioop` module, which was removed in Python 3.13.
+# On 3.13+ this backport supplies it.
+audioop-lts>=0.2.1; python_version >= "3.13"

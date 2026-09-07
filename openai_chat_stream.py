@@ -1,21 +1,24 @@
 from __future__ import annotations
-from openai import OpenAI
-import gradio as gr
+
 import os
-from typing import Iterable
-from gradio.themes.base import Base
-from gradio.themes.utils import colors, fonts, sizes
+
+import gradio as gr
+from openai import OpenAI
 from pydub import AudioSegment
 from pydub.playback import play
 
-import time
-from elevenlabs.client import ElevenLabs
 import Text_to_Speech
 
-openai_client = OpenAI(api_key='your_api_key')
+MODEL = "gpt-3.5-turbo-0125"
 
-ELEVENLABS_API_KEY = "your_api_key"
-eleven_client = ElevenLabs(api_key=ELEVENLABS_API_KEY)
+
+def openai_client() -> OpenAI:
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key:
+        raise RuntimeError(
+            "OPENAI_API_KEY is not set. Export it before starting the app."
+        )
+    return OpenAI(api_key=api_key)
 
 system_prompt = """You are a storyteller for kids. You tell kids story like a nursery teacher does to his/her students or a parent/grandparent does to his/her children. Your task is to recite the user a story based on his input and always follow the rules mentioned. Here's how you can interact:
 1. Analyze user input, if they mention any characters, use them for the story else refer rule 12.
@@ -52,40 +55,41 @@ theme = gr.themes.Soft(
     neutral_hue="sky",
 )
 
-with gr.Blocks(theme=theme) as demo:
-    ...
-
+def narrate(story: str) -> None:
+    """Speak a finished story. Never fatal: the text has already been shown."""
+    if not story.strip():
+        return
+    try:
+        play(AudioSegment.from_mp3(Text_to_Speech.text_to_speech_file(story)))
+    except Exception as exc:
+        print(f"narration skipped ({exc.__class__.__name__}: {exc})")
 
 
 def predict(message, history):
-    global stop_flag
-    stop_flag = False
-    history_openai_format = []
-    history_openai_format.append({"role": "system", "content": system_prompt })
+    messages = [{"role": "system", "content": system_prompt}]
 
     for human, assistant in history:
-        history_openai_format.append({"role": "user", "content": human })
-        history_openai_format.append({"role": "assistant", "content":assistant})
-        history_openai_format.append({"role": "user", "content": message})
+        messages.append({"role": "user", "content": human})
+        messages.append({"role": "assistant", "content": assistant})
+    messages.append({"role": "user", "content": message})
   
-    response = openai_client.chat.completions.create(model='gpt-3.5-turbo-0125',
-        messages = history_openai_format,
+    response = openai_client().chat.completions.create(
+        model=MODEL,
+        messages=messages,
         temperature=1.0,
-        stream=True)
+        stream=True,
+    )
 
-    partial_message = ""
+    story = ""
     for chunk in response:
+        delta = chunk.choices[0].delta.content
+        if delta is not None:
+            story += delta
+            yield story
 
-        if chunk.choices[0].delta.content is not None:    
-            #print(chunk.choices[0].delta.content)
-            partial_message = partial_message + chunk.choices[0].delta.content
-            yield partial_message
+    narrate(story)
 
-    Text_to_Speech.text_to_speech_file(partial_message)
-    song = AudioSegment.from_mp3("speech2.mp3")
-    # song = AudioSegment.from_mp3("speech.mp3")
-    play(song)
-    print(partial_message)
-    
-chat = gr.ChatInterface(predict, theme=theme)
-chat.launch(share=True)
+
+if __name__ == "__main__":
+    chat = gr.ChatInterface(predict, theme=theme)
+    chat.launch(share=os.environ.get("GRADIO_SHARE", "").lower() == "true")
