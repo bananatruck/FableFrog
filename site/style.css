@@ -1,0 +1,94 @@
+@font-face{font-family:Grandstander;font-weight:700;font-display:swap;src:url(fonts/grandstander-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Grandstander;font-weight:800;font-display:swap;src:url(fonts/grandstander-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(fonts/andika-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(fonts/andika-latin-700-normal.woff2) format("woff2")}
+:root{--water:#2340b8;--deep:#14193d;--frog:#ffb21f;--leaf:#4fcf98;--paper:#f3f6ff;--side:clamp(1.15rem,5.5vw,6rem)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--deep);font:400 1.1rem/1.65 Andika,"Trebuchet MS",sans-serif}
+h1,h2,h3,dt{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,3.9vw,3.6rem);letter-spacing:-.01em}
+h1 span{display:block;color:var(--frog);font-size:1.22em}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:1.2rem}
+h3,dt{font-weight:700;font-size:1.35rem}
+p{margin:0;max-width:62ch}p+p{margin-top:.9rem}
+a{color:inherit;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.water{background:var(--water);color:#fff}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--frog);color:var(--deep);padding:.5rem 1rem;border-radius:8px;z-index:2}
+.skip:focus{top:.6rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem var(--side)}
+.top a{display:inline-block;padding:.3rem 0;font-size:1rem}
+.name{display:flex;align-items:center;gap:.5rem;font:800 1.55rem/1 Grandstander,"Trebuchet MS",sans-serif}
+.name img{width:52px;height:auto}
+.top a.name{display:flex;font-size:1.55rem;text-decoration:none}
+section{padding:clamp(3rem,7vw,5.5rem) var(--side)}
+.small{font-size:.98rem}
+
+.hero{display:grid;gap:2.5rem clamp(2rem,4.5vw,4.5rem);align-items:center;padding-top:clamp(1rem,2vw,1.5rem);padding-bottom:2.5rem}
+.lead{font-size:1.28rem;max-width:40ch;margin-top:1.4rem}
+.go{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;margin:1.7rem 0 1.4rem}
+.btn{display:inline-block;background:var(--frog);color:var(--deep);border:0;cursor:pointer;text-decoration:none;font:800 1.2rem/1.2 Grandstander,"Trebuchet MS",sans-serif;padding:.85rem 1.5rem .75rem;border-radius:999px;box-shadow:0 5px 0 var(--deep)}
+.btn:hover{background:#ffc552}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--deep)}
+.btn[hidden]{display:none}
+figure{margin:0;min-width:0}
+figure a{display:block}
+figure img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:12px 12px 0 var(--deep)}
+figcaption{display:flex;gap:1.2rem;align-items:center;font-size:.95rem;margin-top:1.3rem}
+.perch{flex:none;width:clamp(96px,11vw,150px);aspect-ratio:22/19;margin-top:-2.2rem;position:relative;background:url(pad.svg) bottom/100% auto no-repeat}
+.perch img{position:absolute;left:14%;bottom:16%;width:74%;box-shadow:none;border-radius:0}
+@media(min-width:980px){.hero{grid-template-columns:5fr 6fr}}
+
+/* The four stops: lily pads on darker water, with the frog on the current one */
+.pond{background:#1b3299;padding-top:3rem}
+.pads{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:2rem}
+.pads li{display:grid;grid-template-columns:104px 1fr;column-gap:1.1rem;align-content:start}
+.pad{grid-row:span 2;position:relative;align-self:start;aspect-ratio:22/19;background:url(pad.svg) bottom/100% auto no-repeat}
+.pad img{position:absolute;left:16%;bottom:14%;width:70%;height:auto;visibility:hidden}
+.here .pad img{visibility:visible;animation:hop .6s ease-out}
+.here h3{color:var(--frog)}
+.pads p{margin-top:.4rem}
+@keyframes hop{0%{transform:translate(-55%,0)}55%{transform:translate(-20%,-55%) rotate(-12deg)}100%{transform:none}}
+@media(min-width:700px){.pads{grid-template-columns:1fr 1fr;gap:2.5rem}}
+@media(min-width:1100px){
+  .pads{grid-template-columns:repeat(4,1fr);gap:2.2rem;margin-top:3rem}
+  .pads li{display:block;position:relative}
+  .pad{width:min(190px,82%);margin-bottom:1.2rem}
+  .pads li+li::before{content:"";position:absolute;right:calc(100% - 48px);top:38px;width:calc(18% + 2.2rem + 96px);height:52px;background:url(leap.svg) center/100% 100% no-repeat}
+}
+.hop{margin:2.5rem 0 1.5rem}
+
+.kinds{display:grid;gap:2.5rem clamp(2rem,6vw,6rem)}
+.kinds h3{margin-bottom:.8rem}
+.words{font:700 clamp(1.2rem,1.6vw,1.4rem)/1.55 Grandstander,"Trebuchet MS",sans-serif;color:var(--water);max-width:34ch}
+@media(min-width:900px){.kinds{grid-template-columns:1fr 1fr}}
+
+.adults{background:#ffe49a}
+.adults h2{font-size:clamp(2.4rem,5vw,3.8rem)}
+dl{display:grid;gap:0 clamp(2rem,5vw,5rem);margin:2rem 0 0}
+dl div{border-top:3px solid var(--deep);padding:1.1rem 0 1.6rem}
+dd{margin:.4rem 0 0;max-width:62ch}
+@media(min-width:760px){dl{grid-template-columns:1fr 1fr}}
+@media(min-width:1200px){dl{grid-template-columns:repeat(4,1fr);gap:0 2.5rem}}
+
+.setup{display:grid;gap:1.5rem clamp(2rem,5vw,5rem);align-items:center}
+.setup>*{min-width:0}
+@media(min-width:1000px){.setup{grid-template-columns:1fr 1fr}}
+.origin{padding-top:2.5rem;padding-bottom:2.5rem}
+.origin h2{font-size:1.5rem;margin-bottom:.5rem}
+pre{background:var(--deep);border-radius:12px;padding:1.3rem 1.5rem;overflow-x:auto;margin:0;font:.95rem/1.7 ui-monospace,Consolas,monospace}
+pre code{background:none;padding:0}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em;background:#ffffff29;color:#fff;padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+pre code{overflow-wrap:normal}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding:2rem var(--side)}
+footer p{margin:0}
+footer p a+a{margin-left:1.4rem}
+
+.prose{max-width:calc(46rem + 2*var(--side))}
+.prose h1{font-size:clamp(2.6rem,6vw,4rem);margin-bottom:1rem}
+.prose h2{margin-bottom:.5rem}
+.prose code{background:#dfe5ff;color:var(--deep)}
+.prose h2{font-size:1.5rem;margin:2.2rem 0 .5rem}
+.prose code{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){.here .pad img{animation:none}.btn:active{transform:none}}

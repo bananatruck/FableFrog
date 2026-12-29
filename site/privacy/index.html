@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: FableFrog</title>
+<meta name="description" content="What FableFrog sends and saves: typed words go to OpenAI, finished stories go to ElevenLabs, and one speech file stays on your computer.">
+<link rel="canonical" href="https://bananatruck.github.io/FableFrog/privacy/">
+<link rel="icon" href="../frog.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top water"><a class="name" href="../"><img src="../frog.svg" width="200" height="144" alt="">FableFrog</a><a href="https://github.com/bananatruck/FableFrog">Code on GitHub</a></header>
+<main id="main"><section class="prose">
+<h1>Privacy</h1>
+<h2>This website</h2>
+<p>It sets no cookies, stores nothing and loads nothing from other sites. GitHub Pages hosts it, so GitHub receives your IP address, as any web host does.</p>
+<h2>The app on your computer</h2>
+<p>Everything typed in the chat, and the story so far, goes to OpenAI (<code>api.openai.com</code>). Each finished part of the story goes to ElevenLabs (<code>api.elevenlabs.io</code>). Both use your own accounts, and their privacy terms decide how long they keep it. Nothing is sent to the author.</p>
+<p>The app turns off Gradio's usage reports. If you set <code>GRADIO_SHARE</code>, the page also passes through Gradio's servers and anyone with the link can open it. It is off unless you turn it on.</p>
+<h2>What is saved</h2>
+<p>The last piece of speech is saved as <code>speech.mp3</code> in the folder you started the app from. Each new part replaces it. The chat is not saved by the app, and it goes when you close or reload the page.</p>
+<h2>How to delete it</h2>
+<p>Delete <code>speech.mp3</code>. For anything held by OpenAI or ElevenLabs, use the controls in your accounts there.</p>
+<h2>Children</h2>
+<p>Do not type a child's real name, school, address or photo link. A grown-up should run the app and stay with the child.</p>
+<h2>Questions</h2>
+<p>Open an issue on <a href="https://github.com/bananatruck/FableFrog/issues">GitHub</a>. Issues are public, so leave out private details.</p>
+</section></main>
+<footer class="water"><p><a href="../">Back to FableFrog</a></p><p><a href="https://github.com/bananatruck/FableFrog/issues">Report a problem</a></p></footer>
+</body></html>

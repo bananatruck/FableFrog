@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FableFrog: an AI story app that asks your child what happens</title>
+<meta name="description" content="Open source AI story app for kids: it makes up a story, stops to ask your child what happens next, and reads it aloud. Runs on your computer with your keys.">
+<link rel="canonical" href="https://bananatruck.github.io/FableFrog/">
+<meta name="theme-color" content="#2340b8">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FableFrog">
+<meta property="og:title" content="FableFrog: the story stops and asks your child what happens">
+<meta property="og:description" content="A small open source app that makes up a story with a child, stops to ask what happens next, and reads it aloud.">
+<meta property="og:url" content="https://bananatruck.github.io/FableFrog/">
+<meta property="og:image" content="https://bananatruck.github.io/FableFrog/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A golden frog on a lily pad beside the words: The story stops. Your child says what happens next.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FableFrog: the story stops and asks your child what happens">
+<meta name="twitter:description" content="A small open source app that makes up a story with a child, stops to ask what happens next, and reads it aloud.">
+<meta name="twitter:image" content="https://bananatruck.github.io/FableFrog/og.png">
+<link rel="icon" href="frog.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/grandstander-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/andika-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FableFrog","description":"A small open source AI story app for kids that stops to ask what should happen next and reads the story aloud.","url":"https://bananatruck.github.io/FableFrog/","image":"https://bananatruck.github.io/FableFrog/og.png","applicationCategory":"EntertainmentApplication","operatingSystem":"Windows, macOS, Linux","softwareRequirements":"Python 3.10 or later, ffmpeg, an OpenAI API key and an ElevenLabs API key","license":"https://opensource.org/license/mit","author":{"@type":"Person","name":"Keshav Jindal","url":"https://github.com/bananatruck"}}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top water">
+  <span class="name"><img src="frog.svg" width="200" height="144" alt="">FableFrog</span>
+  <a href="https://github.com/bananatruck/FableFrog">Code on GitHub</a>
+</header>
+<main id="main">
+<section class="hero water">
+  <div>
+    <h1><span>The story stops.</span> Your child says what happens next.</h1>
+    <p class="lead">FableFrog is an AI story app. It makes up a story, asks your child where it should go, and reads it aloud.</p>
+    <p class="go"><a class="btn" href="#setup">Set it up</a> <a href="#grown-ups">What grown-ups should know</a></p>
+    <p class="small">For parents and teachers who can run a Python app. A grown-up should stay while a child uses it.</p>
+  </div>
+  <figure>
+    <a href="app.png"><img src="app.png" width="1120" height="936" alt="The FableFrog app in a browser: a note for grown-ups, an empty story area, and a text box holding the request: Tell me a story about a frog who is scared of water."></a>
+    <figcaption><span class="perch" aria-hidden="true"><img src="frog.svg" width="200" height="144" alt=""></span>The real app before the first story, with an example request typed in.</figcaption>
+  </figure>
+</section>
+
+<section class="pond water" aria-labelledby="stops">
+  <h2 id="stops">Four places it is told to stop</h2>
+  <ol class="pads">
+    <li class="here" aria-current="step"><div class="pad"><img src="frog.svg" width="200" height="144" alt=""></div><h3>After the opening</h3><p>It sets the scene and says who is in it. Then it asks what your child expects or wonders about.</p></li>
+    <li><div class="pad"><img src="frog.svg" width="200" height="144" alt=""></div><h3>After the characters talk</h3><p>They speak, so you hear who they are. Then it asks what your child thinks should come next.</p></li>
+    <li><div class="pad"><img src="frog.svg" width="200" height="144" alt=""></div><h3>Before the ending</h3><p>Trouble has arrived. The rest of the story is built on what your child answers.</p></li>
+    <li><div class="pad"><img src="frog.svg" width="200" height="144" alt=""></div><h3>At the end</h3><p>It asks what your child thought of the story and what they learned from it.</p></li>
+  </ol>
+  <p class="hop"><button type="button" class="btn" hidden>Hop to the next stop</button></p>
+  <p class="small">This is the plan in the app's instructions. An AI model may not follow it exactly, so a story can stop more or less often.</p>
+</section>
+
+<section class="kinds">
+  <div>
+    <h2>Say what you want to hear about</h2>
+    <p>Type an idea into a plain chat page in your browser. The words appear as they are written. When a part is finished it is read aloud in one of two voices, or in any ElevenLabs voice if you give its ID.</p>
+  </div>
+  <div>
+    <h3>17 kinds of story it can pick from</h3>
+    <p class="words">Adventure, fantasy, mystery, fairy tales, action, friendly romance, science fiction, mythology, adventure fantasy, superhero, detective, sports, pirates, folktales, comedy, historical fiction, and horror, which it is told to use very cautiously.</p>
+  </div>
+</section>
+
+<section class="adults" id="grown-ups" aria-labelledby="stay">
+  <h2 id="stay">A grown-up should stay</h2>
+  <dl>
+    <div><dt>The prompt is not a filter</dt><dd>The app tells the AI to use simple words and avoid frightening things. Nothing checks what comes back.</dd></div>
+    <div><dt>No testing with children</dt><dd>FableFrog has not been tested with children. Read along and stop the story if it goes somewhere you dislike.</dd></div>
+    <div><dt>Words leave your computer</dt><dd>What is typed, and the story so far, goes to OpenAI. Each finished reply goes to ElevenLabs to be spoken. Do not type a child's real name, school or address. <a href="privacy/">Privacy details</a>.</dd></div>
+    <div><dt>Under 13s</dt><dd>OpenAI says not to send it <a href="https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance">personal data of children under 13</a> unless your account has zero data retention.</dd></div>
+    <div><dt>Two paid keys</dt><dd>You need your own OpenAI and ElevenLabs keys, and they bill you for what you use.</dd></div>
+    <div><dt>English, from this computer</dt><dd>The narration is English only. Sound plays on the computer that runs the app, not on a phone or tablet that opens the page.</dd></div>
+    <div><dt>Live services not run</dt><dd>This version was tested with a local stand-in for OpenAI. No live story or voice was made while preparing it.</dd></div>
+  </dl>
+</section>
+
+<section class="setup water" id="setup">
+  <div>
+  <h2>Set it up</h2>
+  <p>You need Python 3.10 or later, <a href="https://ffmpeg.org/download.html">ffmpeg</a>, and API keys from OpenAI and ElevenLabs.</p>
+  <p>Then open the address it prints. In Windows PowerShell, write <code>$env:OPENAI_API_KEY="your-key"</code> in place of each <code>export</code> line, and the same for the other key.</p>
+  <p>Without an ElevenLabs key the story still appears, but it is not read out. <a href="https://github.com/bananatruck/FableFrog#readme">Every setting is in the README</a>.</p>
+  </div>
+<pre tabindex="0" role="region" aria-label="Commands to install and start FableFrog"><code>git clone https://github.com/bananatruck/FableFrog
+cd FableFrog
+pip install -r requirements.txt
+
+export OPENAI_API_KEY=your-key
+export ELEVENLABS_API_KEY=your-key
+python openai_chat_stream.py</code></pre>
+</section>
+
+<section class="origin">
+  <h2>Where it came from</h2>
+  <p>This code is an early version of Storyteller AI, made by four people at the UC Berkeley AI Hackathon 2024. The <a href="https://devpost.com/software/storyteller-ai-h7ro1v">Devpost page</a> describes a fuller version. This page describes only what is in the repository.</p>
+</section>
+</main>
+<footer class="water">
+  <p>Made by <a href="https://github.com/bananatruck">Keshav Jindal</a>. MIT licence.</p>
+  <p><a href="privacy/">Privacy</a> <a href="https://github.com/bananatruck/FableFrog/issues">Report a problem</a></p>
+</footer>
+<script>
+(function () {
+  var pads = document.querySelectorAll('.pads li'), hop = document.querySelector('.hop button'), at = 0;
+  hop.hidden = false;
+  hop.addEventListener('click', function () {
+    pads[at].classList.remove('here');
+    pads[at].removeAttribute('aria-current');
+    at = (at + 1) % pads.length;
+    pads[at].classList.add('here');
+    pads[at].setAttribute('aria-current', 'step');
+    hop.textContent = at === pads.length - 1 ? 'Back to the first stop' : 'Hop to the next stop';
+  });
+})();
+</script>
+</body>
+</html>
