@@ -4,6 +4,8 @@ A small chat app that makes up a story together with a child and reads it aloud.
 The storyteller is told to stop during the story and ask the child what should
 happen next.
 
+Website: https://bananatruck.github.io/FableFrog/
+
 ![The app before the first story: a note for grown-ups, an empty story area and a text box](docs/app.png)
 
 This is an early version of a hackathon project. The version that was demoed is
