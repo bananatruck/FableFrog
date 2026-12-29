@@ -9,7 +9,13 @@ from pydub.playback import play
 
 import Text_to_Speech
 
-MODEL = "gpt-3.5-turbo-0125"
+DEFAULT_MODEL = "gpt-6.2-sol"
+
+NOTICE = (
+    "The stories are written by an AI and can be wrong or odd, so a grown-up should "
+    "read along. What you type goes to OpenAI, and each story goes to ElevenLabs to be "
+    "read out. Please do not type real names, addresses or schools."
+)
 
 
 def openai_client() -> OpenAI:
@@ -51,9 +57,13 @@ system_prompt = """You are a storyteller for kids. You tell kids story like a nu
 
 Remember to keep the language really simple, engaging and very suitable for children. Good luck on teaching kids!"""
 
+# System fonts, so the page does not ask Google for any.
 theme = gr.themes.Soft(
     neutral_hue="sky",
+    font=["ui-rounded", "system-ui", "sans-serif"],
+    font_mono=["ui-monospace", "monospace"],
 )
+
 
 def narrate(story: str) -> None:
     """Speak a finished story. Never fatal: the text has already been shown."""
@@ -65,23 +75,30 @@ def narrate(story: str) -> None:
         print(f"narration skipped ({exc.__class__.__name__}: {exc})")
 
 
+def text_of(content) -> str:
+    """The text of one earlier turn. Gradio 6 sends a list of blocks."""
+    if isinstance(content, str):
+        return content
+    return "".join(block.get("text", "") for block in content)
+
+
 def predict(message, history):
     messages = [{"role": "system", "content": system_prompt}]
 
-    for human, assistant in history:
-        messages.append({"role": "user", "content": human})
-        messages.append({"role": "assistant", "content": assistant})
+    for turn in history:
+        messages.append({"role": turn["role"], "content": text_of(turn["content"])})
     messages.append({"role": "user", "content": message})
-  
+
     response = openai_client().chat.completions.create(
-        model=MODEL,
+        model=os.environ.get("OPENAI_MODEL", DEFAULT_MODEL),
         messages=messages,
-        temperature=1.0,
         stream=True,
     )
 
     story = ""
     for chunk in response:
+        if not chunk.choices:
+            continue
         delta = chunk.choices[0].delta.content
         if delta is not None:
             story += delta
@@ -90,6 +107,21 @@ def predict(message, history):
     narrate(story)
 
 
+def build_chat() -> gr.ChatInterface:
+    return gr.ChatInterface(
+        predict,
+        # No share button: it would offer to post a child's chat in public.
+        chatbot=gr.Chatbot(label="Story", buttons=["copy"]),
+        title="FableFrog",
+        description=NOTICE,
+        analytics_enabled=False,
+    )
+
+
 if __name__ == "__main__":
-    chat = gr.ChatInterface(predict, theme=theme)
-    chat.launch(share=os.environ.get("GRADIO_SHARE", "").lower() == "true")
+    try:
+        openai_client()
+    except RuntimeError as exc:
+        raise SystemExit(str(exc))
+    share = os.environ.get("GRADIO_SHARE", "").lower() == "true"
+    build_chat().launch(share=share, theme=theme)

@@ -4,12 +4,13 @@ from elevenlabs import VoiceSettings
 from elevenlabs.client import ElevenLabs
 from pydub import AudioSegment
 
+# The voices ElevenLabs suggests in place of Bill and Domi, which it is retiring.
 VOICE_IDS = {
-    "male": "pqHfZKP75CvOlQylNhV4",
-    "female": "AZnzlk1XvdvUeBnXmlldc",
+    "male": "FrS6cKLB1wg4WYgPa9GW",  # Wyatt
+    "female": "WQP7cQUF5aAS6Axh5yaa",  # Elara
 }
 
-MODEL_ID = "eleven_turbo_v2"  # multilingual_v2 for languages other than English
+MODEL_ID = "eleven_flash_v2"  # English only; eleven_flash_v2_5 for other languages
 
 
 def client() -> ElevenLabs:
@@ -26,8 +27,7 @@ def text_to_speech_file(text: str, save_file_path: str = "speech.mp3") -> str:
     voice = os.environ.get("ELEVENLABS_VOICE", "male")
 
     response = client().text_to_speech.convert(
-        voice_id=VOICE_IDS.get(voice, VOICE_IDS["male"]),
-        optimize_streaming_latency="0",
+        voice_id=VOICE_IDS.get(voice, voice),
         output_format="mp3_22050_32",
         text=text,
         model_id=MODEL_ID,

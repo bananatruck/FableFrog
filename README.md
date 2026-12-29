@@ -1,94 +1,99 @@
 # FableFrog
 
-An interactive, child-safe storytelling chatbot that builds a story together with
-a kid and narrates it out loud.
+A small chat app that makes up a story together with a child and reads it aloud.
+The storyteller is told to stop during the story and ask the child what should
+happen next.
 
-**This repository is an early snapshot of the project.** The version that was
-actually built and demoed is written up on Devpost:
+![The app before the first story: a note for grown-ups, an empty story area and a text box](docs/app.png)
 
-> **<https://devpost.com/software/storyteller-ai-h7ro1v>** — Storyteller AI:
-> OpenAI + Gradio + ElevenLabs, 20+ genres, interactive plot checkpoints, and a
-> child-safe narrator persona.
+This is an early version of a hackathon project. The version that was demoed is
+described on [Devpost](https://devpost.com/software/storyteller-ai-h7ro1v) as
+Storyteller AI, made by four people at the UC Berkeley AI Hackathon 2024. It did
+more than the code here. This README describes only this repository.
 
-The code here is an earlier prototype and does not implement everything that
-writeup describes. This README documents what is in the repository, not what was
-planned.
+## Read this first if a child will use it
 
-## What is here
+- An AI writes the stories. The prompt asks for simple, kind, age-appropriate
+  words. That is an instruction, not a filter. Nothing checks the replies, and
+  the app has not been tested with children. A grown-up should stay and read along.
+- What is typed, and the story so far, goes to OpenAI. Each finished reply goes
+  to ElevenLabs to be spoken. Do not type a real name, school or address.
+- OpenAI [does not allow](https://developers.openai.com/api/docs/guides/safety-checks/under-18-api-guidance)
+  sending personal data of children under 13 unless your account has zero data
+  retention.
+- You pay OpenAI and ElevenLabs for what you use.
 
-| File | What it does |
-| --- | --- |
-| `openai_chat_stream.py` | A Gradio `ChatInterface` over a streaming `gpt-3.5-turbo-0125` call, driven by the storyteller system prompt. Narrates each finished reply. |
-| `Text_to_Speech.py` | ElevenLabs text-to-speech using `eleven_turbo_v2` at `mp3_22050_32`, verified with pydub before it is handed back. |
+## Run it
 
-The substantial piece of work is the storyteller system prompt. It is a 20-rule
-persona covering age-appropriate vocabulary, matching the story's mood to the
-child's mood, refusing offensive language by explaining why rather than
-complying, and keeping character names stable. The interesting part is that it
-is told to **stop at plot checkpoints and ask the child what should happen
-next**, so the result is a story built with the kid rather than recited at them.
-It selects from 16 genres and treats horror as use-with-caution.
-
-## Running it
-
-Requires Python 3.10+, `ffmpeg` and `ffprobe` on your `PATH`, and API keys for
-OpenAI and ElevenLabs.
+You need Python 3.10 or later, `ffmpeg` and `ffprobe` on your `PATH`, and API
+keys for OpenAI and ElevenLabs.
 
 ```bash
+git clone https://github.com/bananatruck/FableFrog
+cd FableFrog
 pip install -r requirements.txt
 
-export OPENAI_API_KEY=sk-...
-export ELEVENLABS_API_KEY=...
+export OPENAI_API_KEY=your-key
+export ELEVENLABS_API_KEY=your-key
 
 python openai_chat_stream.py
 ```
 
-ffmpeg is a system dependency. On Arch, `pacman -S ffmpeg`; on Debian or Ubuntu,
-`apt install ffmpeg`; on macOS, `brew install ffmpeg`.
-
-### Configuration
+Then open the address it prints. To install ffmpeg: `pacman -S ffmpeg` on Arch,
+`apt install ffmpeg` on Debian or Ubuntu, `brew install ffmpeg` on macOS.
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `OPENAI_API_KEY` | — | Required. |
-| `ELEVENLABS_API_KEY` | — | Required. |
-| `ELEVENLABS_VOICE` | `male` | Either `male` or `female`. |
-| `GRADIO_SHARE` | unset | Set to `true` to expose a public Gradio tunnel. Off by default. |
+| `OPENAI_API_KEY` | none | Required. |
+| `ELEVENLABS_API_KEY` | none | Needed for speech. Without it the story still appears, unspoken. |
+| `ELEVENLABS_VOICE` | `male` | `male`, `female`, or any ElevenLabs voice ID. |
+| `OPENAI_MODEL` | `gpt-6.2-sol` | Any OpenAI chat model your account can use. |
+| `GRADIO_SHARE` | unset | `true` makes a public link that anyone can open. Off by default. |
 
-Narration plays through `pydub.playback`, which needs a local audio device. On a
-headless host the story still streams to the browser and narration is skipped
-with a printed warning rather than failing the reply.
+## How it works
 
-## Not implemented
+| File | What it does |
+| --- | --- |
+| `openai_chat_stream.py` | The chat page, the storyteller prompt, and the streaming call to OpenAI. |
+| `Text_to_Speech.py` | Sends a finished reply to ElevenLabs and saves it as `speech.mp3`. |
 
-An earlier version of this README claimed the following. None of it is in the
-code, so it is stated plainly instead:
+The prompt has 20 rules and a list of 17 genres, with horror marked "use very
+cautiously". It asks the model to pause after the opening, after the characters
+have talked, before the ending and at the end. The model decides how closely it
+follows that.
 
-- **OpenAI function calling and a structured narration schema.** The model is
-  called as a plain streaming chat completion and the reply is used as raw text.
-- **20+ configurable emotion controls.** `VoiceSettings` is fixed at
-  `stability=0.0`, `similarity_boost=1.0`, `style=0.0` for every request.
-- **Usage or engagement metrics.** There is no measurement code, and no data
-  behind any such number.
+Speech plays on the computer that runs the app, not in the browser. If that
+computer has no sound device, the story still appears and a warning is printed.
 
-There are also no tests.
+## Limits
 
-## Roadmap toward the Devpost version
+- No live story or voice was produced while preparing this version, because that
+  needs paid keys. The tests use a local stand-in for OpenAI.
+- English narration only. For other languages change `MODEL_ID` in
+  `Text_to_Speech.py`.
+- The voice settings are the same for every story. The voice does not follow the
+  mood.
+- Chats are not saved. `speech.mp3` stays on your computer until the next reply
+  replaces it.
 
-1. Collapse the two scripts into one Gradio `app.py` with the prompt and the
-   voice layer as separate modules.
-2. Return a structured narration plan from the model instead of raw prose, so
-   plot checkpoints and per-scene voice settings become real data rather than
-   something parsed back out of text.
-3. Map story emotion onto actual `VoiceSettings` per scene, so narration changes
-   with the tone. That is what "emotion controls" was supposed to mean.
-4. Only then consider speech-to-speech input or generated illustrations.
+## Tests
+
+```bash
+pip install pytest
+python -m pytest tests
+```
+
+They need ffmpeg but no keys.
+
+## Ideas for later
+
+1. Get a structured reply from the model, so the pauses are real steps in the app.
+2. Change the voice settings with the mood of each scene.
 
 ## Credits
 
-Built by [Keshav Jindal](https://github.com/bananatruck) as a hackathon project.
-See the [Devpost writeup](https://devpost.com/software/storyteller-ai-h7ro1v)
-for the demoed version.
+Built by [Keshav Jindal](https://github.com/bananatruck), from a hackathon
+project by a team of four.
 
 ## License
 
